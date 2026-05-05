@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ t.olympiad.hero_title }}{% endblock %}
+
+{% block content %}
+<section class="page-hero" style="background:var(--yellow)">
+  <div class="container">
+    <h1 class="page-hero__title reveal-up">{{ t.olympiad.hero_title }}</h1>
+    <p class="page-hero__sub reveal-up" data-delay="0.1" style="color:var(--black);opacity:0.7">{{ t.olympiad.hero_sub }}</p>
+    <div style="margin-top:2rem" class="reveal-up" data-delay="0.2">
+      <a href="#" class="btn btn--dark btn--xl magnetic">{{ t.olympiad.hero_cta }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="container" style="max-width:800px">
+    <div class="reveal-up">
+      <h2>{{ t.olympiad.what_title }}</h2>
+      <p>{{ t.olympiad.what_desc }}</p>
+      <div class="phases">
+        <div class="phase-card">
+          <h4>Phase 1</h4>
+          <p>{{ t.olympiad.phase1 }}</p>
+        </div>
+        <div class="phase-card">
+          <h4>Phase 2</h4>
+          <p>{{ t.olympiad.phase2 }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section page-section--alt">
+  <div class="container">
+    <h2 class="reveal-up" style="text-align:center">{{ t.olympiad.how_title }}</h2>
+    <div class="qualify-steps">
+      <div class="qualify-step reveal-up"><div class="qualify-step__num">1</div><p>{{ t.olympiad.how1 }}</p></div>
+      <div class="qualify-step reveal-up" data-delay="0.1"><div class="qualify-step__num">2</div><p>{{ t.olympiad.how2 }}</p></div>
+      <div class="qualify-step reveal-up" data-delay="0.2"><div class="qualify-step__num">3</div><p>{{ t.olympiad.how3 }}</p></div>
+      <div class="qualify-step reveal-up" data-delay="0.3"><div class="qualify-step__num">4</div><p>{{ t.olympiad.how4 }}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="container">
+    <h2 class="reveal-up" style="text-align:center">{{ t.olympiad.faq_title }}</h2>
+    <div class="faq-list">
+      {% for faq in t.olympiad.faqs %}
+      <div class="faq-item">
+        <button class="faq-question">{{ faq.q }}</button>
+        <div class="faq-answer"><p>{{ faq.a }}</p></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="page-section page-section--yellow cta-block">
+  <div class="container">
+    <h2 class="cta-block__title reveal-up">{{ t.home.final_headline }}</h2>
+    <div class="cta-block__actions reveal-up" data-delay="0.1">
+      <a href="#" class="btn btn--dark btn--xl magnetic">{{ t.nav.download }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

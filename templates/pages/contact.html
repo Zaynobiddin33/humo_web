@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ t.contact.title }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1 class="page-hero__title reveal-up">{{ t.contact.title }}</h1>
+    <p class="page-hero__sub reveal-up" data-delay="0.1">{{ t.contact.subtitle }}</p>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-channels reveal-up">
+        <div class="contact-channel">
+          <div class="contact-channel__icon">@</div>
+          <div>
+            <p class="contact-channel__label">{{ t.contact.general }}</p>
+            <p class="contact-channel__value">hello@humopedia.com</p>
+          </div>
+        </div>
+        <div class="contact-channel">
+          <div class="contact-channel__icon">@</div>
+          <div>
+            <p class="contact-channel__label">{{ t.contact.press }}</p>
+            <p class="contact-channel__value">press@humopedia.com</p>
+          </div>
+        </div>
+        <div class="contact-channel">
+          <div class="contact-channel__icon">@</div>
+          <div>
+            <p class="contact-channel__label">{{ t.contact.partnerships }}</p>
+            <p class="contact-channel__value">partners@humopedia.com</p>
+          </div>
+        </div>
+        <div class="contact-channel">
+          <div class="contact-channel__icon">T</div>
+          <div>
+            <p class="contact-channel__label">{{ t.contact.telegram }}</p>
+            <p class="contact-channel__value">@humopedia</p>
+          </div>
+        </div>
+        <div class="contact-channel">
+          <div class="contact-channel__icon">P</div>
+          <div>
+            <p class="contact-channel__label">{{ t.contact.location }}</p>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form reveal-up" data-delay="0.2">
+        <div class="form-field">
+          <label>{{ t.contact.form_name }}</label>
+          <input type="text" required>
+        </div>
+        <div class="form-field">
+          <label>{{ t.contact.form_email }}</label>
+          <input type="email" required>
+        </div>
+        <div class="form-field">
+          <label>{{ t.contact.form_role }}</label>
+          <select>
+            {% for role in t.contact.roles %}
+            <option>{{ role }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-field">
+          <label>{{ t.contact.form_message }}</label>
+          <textarea rows="5"></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary btn--lg magnetic">{{ t.contact.form_submit }}</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

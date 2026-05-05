@@ -1,0 +1,357 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Humopedia{% endblock %}
+
+{% block content %}
+<!-- SCROLL PROGRESS INDICATOR (Layer 3d) -->
+<div class="scroll-progress" aria-hidden="true">
+  <div class="scroll-progress__track">
+    <div class="scroll-progress__fill"></div>
+  </div>
+</div>
+
+
+<!-- HERO -->
+<section class="section section-hero">
+  <!-- Particle Canvas -->
+  <canvas id="hero-particles" class="hero-particles" aria-hidden="true"></canvas>
+  <!-- Geometric Pattern: 8-fold star (Layer 3a) -->
+  <div class="geo-pattern" aria-hidden="true">
+    <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#FED00D" stroke-width="0.5" opacity="0.6">
+        <path d="M200 40 L240 120 L320 120 L260 170 L280 250 L200 210 L120 250 L140 170 L80 120 L160 120 Z"/>
+        <path d="M200 80 L225 140 L290 140 L240 175 L255 235 L200 205 L145 235 L160 175 L110 140 L175 140 Z"/>
+        <circle cx="200" cy="200" r="120"/>
+        <circle cx="200" cy="200" r="80"/>
+        <line x1="200" y1="40" x2="200" y2="360"/>
+        <line x1="40" y1="200" x2="360" y2="200"/>
+        <line x1="87" y1="87" x2="313" y2="313"/>
+        <line x1="313" y1="87" x2="87" y2="313"/>
+      </g>
+    </svg>
+  </div>
+  <div class="container hero__grid">
+    <div class="hero__content">
+      <p class="hero__eyebrow reveal-up">{{ t.home.eyebrow }}</p>
+      <h1 class="hero__title" data-scramble>
+        <span class="title-line reveal-up" data-delay="0.1">{{ t.home.headline }}</span>
+        <span class="title-line title-line--yellow reveal-up" data-delay="0.2">{{ t.home.headline2 }}</span>
+      </h1>
+      <p class="hero__sub reveal-up" data-delay="0.3">{{ t.home.subhead }}</p>
+      <div class="hero__actions reveal-up" data-delay="0.4">
+        <a href="#" class="btn btn--primary btn--lg magnetic">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.61 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/></svg>
+          {{ t.nav.download }}
+        </a>
+        <a href="#" class="btn btn--outline btn--lg magnetic">{{ t.home.watch_demo }}</a>
+      </div>
+      <p class="hero__trust reveal-up" data-delay="0.5">{{ t.home.trust_line }}</p>
+    </div>
+    <div class="hero__visual reveal-scale">
+      <div class="phone-mockup">
+        <div class="phone-mockup__frame">
+          <img src="{% static 'images/app-screen.jpg' %}" alt="Humopedia App" class="phone-mockup__screen" loading="eager">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero__scroll-hint">
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- WAVE: Hero → Marquee -->
+<div class="wave-divider wave-divider--hero-marquee" aria-hidden="true">
+  <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,60 C240,120 480,0 720,60 C960,120 1200,0 1440,60 L1440,120 L0,120Z" fill="#FED00D"/></svg>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee marquee--yellow">
+  <div class="marquee__inner">
+    <span>{{ t.home.marquee }}</span><span>{{ t.home.marquee }}</span><span>{{ t.home.marquee }}</span><span>{{ t.home.marquee }}</span><span>{{ t.home.marquee }}</span><span>{{ t.home.marquee }}</span><span>{{ t.home.marquee }}</span><span>{{ t.home.marquee }}</span>
+  </div>
+</div>
+
+<!-- WAVE: Marquee → Problem -->
+<div class="wave-divider wave-divider--marquee-problem" aria-hidden="true">
+  <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,0 L0,80 Q360,120 720,80 Q1080,40 1440,80 L1440,0Z" fill="#FED00D"/><path d="M0,80 Q360,120 720,80 Q1080,40 1440,80 L1440,120 L0,120Z" fill="#1A1A1A"/></svg>
+</div>
+
+
+<!-- PROBLEM -->
+<section class="section section-problem">
+  <div class="container">
+    <blockquote class="problem__quote reveal-up">
+      <p>{{ t.home.problem }}</p>
+    </blockquote>
+    <p class="problem__answer reveal-up" data-delay="0.3">{{ t.home.problem_answer }}</p>
+  </div>
+</section>
+
+<!-- WAVE: Problem → Pillars -->
+<div class="wave-divider wave-divider--problem-pillars" aria-hidden="true">
+  <svg viewBox="0 0 1440 140" preserveAspectRatio="none"><path d="M0,0 L0,60 C320,140 640,0 960,80 C1120,120 1280,40 1440,60 L1440,0Z" fill="#1A1A1A"/><path d="M0,60 C320,140 640,0 960,80 C1120,120 1280,40 1440,60 L1440,140 L0,140Z" fill="#E5F7D3"/></svg>
+</div>
+
+<!-- PILLARS -->
+<section class="section section-pillars">
+  <!-- Geometric Pattern: Interlocking hexagons (Layer 3a) -->
+  <div class="geo-pattern" aria-hidden="true">
+    <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#46A302" stroke-width="0.5" opacity="0.25">
+        <polygon points="100,50 150,25 200,50 200,100 150,125 100,100"/>
+        <polygon points="200,50 250,25 300,50 300,100 250,125 200,100"/>
+        <polygon points="150,125 200,100 250,125 250,175 200,200 150,175"/>
+        <polygon points="50,125 100,100 150,125 150,175 100,200 50,175"/>
+        <polygon points="250,125 300,100 350,125 350,175 300,200 250,175"/>
+        <polygon points="100,200 150,175 200,200 200,250 150,275 100,250"/>
+        <polygon points="200,200 250,175 300,200 300,250 250,275 200,250"/>
+      </g>
+    </svg>
+  </div>
+  <div class="container">
+    <h2 class="section__title reveal-up">{{ t.home.pillars_title }}</h2>
+    <div class="pillars__grid">
+      <div class="pillar-card" data-tilt>
+        <div class="pillar-card__icon">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#FED00D" fill-opacity="0.15"/><path d="M24 14l2.5 5 5.5.8-4 3.9.9 5.3-4.9-2.6-4.9 2.6.9-5.3-4-3.9 5.5-.8z" fill="#FED00D"/></svg>
+        </div>
+        <h3 class="pillar-card__title">{{ t.home.pillar1_title }}</h3>
+        <p class="pillar-card__desc">{{ t.home.pillar1_desc }}</p>
+      </div>
+      <div class="pillar-card" data-tilt>
+        <div class="pillar-card__icon">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#FED00D" fill-opacity="0.15"/><circle cx="24" cy="24" r="8" stroke="#FED00D" stroke-width="2.5" fill="none"/><path d="M24 16v16M16 24h16" stroke="#FED00D" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="pillar-card__title">{{ t.home.pillar2_title }}</h3>
+        <p class="pillar-card__desc">{{ t.home.pillar2_desc }}</p>
+      </div>
+      <div class="pillar-card" data-tilt>
+        <div class="pillar-card__icon">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#FED00D" fill-opacity="0.15"/><path d="M24 14c-3 0-6 4-6 10s3 8 6 10c3-2 6-4 6-10s-3-10-6-10z" fill="none" stroke="#FED00D" stroke-width="2.5"/></svg>
+        </div>
+        <h3 class="pillar-card__title">{{ t.home.pillar3_title }}</h3>
+        <p class="pillar-card__desc">{{ t.home.pillar3_desc }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE: Pillars → How -->
+<div class="wave-divider wave-divider--pillars-how" aria-hidden="true">
+  <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,0 L0,50 Q180,100 360,50 T720,50 T1080,50 T1440,50 L1440,0Z" fill="#E5F7D3"/><path d="M0,50 Q180,100 360,50 T720,50 T1080,50 T1440,50 L1440,100 L0,100Z" fill="#DDF4FF"/></svg>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section section-how">
+  <div class="container">
+    <h2 class="section__title reveal-up">{{ t.home.how_title }}</h2>
+  </div>
+  <div class="steps__scroll-hint" aria-hidden="true">
+    <span>Scroll to explore</span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+  </div>
+  <div class="steps__track">
+    <div class="steps__grid">
+      <div class="step-card">
+        <span class="step-card__num">01</span>
+        <div class="step-card__img"><img src="{% static 'images/step-spark.png' %}" alt="Pick your subject" loading="lazy"></div>
+        <h3 class="step-card__title">{{ t.home.step1_title }}</h3>
+        <p class="step-card__desc">{{ t.home.step1_desc }}</p>
+      </div>
+      <div class="step-card">
+        <span class="step-card__num">02</span>
+        <div class="step-card__img"><img src="{% static 'images/step-practice.png' %}" alt="Practice daily" loading="lazy"></div>
+        <h3 class="step-card__title">{{ t.home.step2_title }}</h3>
+        <p class="step-card__desc">{{ t.home.step2_desc }}</p>
+      </div>
+      <div class="step-card">
+        <span class="step-card__num">03</span>
+        <div class="step-card__img"><img src="{% static 'images/step-streak.png' %}" alt="Build your streak" loading="lazy"></div>
+        <h3 class="step-card__title">{{ t.home.step3_title }}</h3>
+        <p class="step-card__desc">{{ t.home.step3_desc }}</p>
+      </div>
+      <div class="step-card">
+        <span class="step-card__num">04</span>
+        <div class="step-card__img"><img src="{% static 'images/step-mastery.jpg' %}" alt="Reach mastery" loading="lazy"></div>
+        <h3 class="step-card__title">{{ t.home.step4_title }}</h3>
+        <p class="step-card__desc">{{ t.home.step4_desc }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE: How → Mastery -->
+<div class="wave-divider wave-divider--how-mastery" aria-hidden="true">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,0 L0,40 C480,80 960,0 1440,40 L1440,0Z" fill="#DDF4FF"/><path d="M0,40 C480,80 960,0 1440,40 L1440,80 L0,80Z" fill="#F3E8FF"/></svg>
+</div>
+
+<!-- MASTERY SYSTEM -->
+<section class="section section-mastery">
+  <!-- Geometric Pattern: Ascending tessellation (Layer 3a) -->
+  <div class="geo-pattern" aria-hidden="true">
+    <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#A855F7" stroke-width="0.4" opacity="0.2">
+        <path d="M0 400 L50 350 L100 400"/>
+        <path d="M50 350 L100 300 L150 350"/>
+        <path d="M100 300 L150 250 L200 300"/>
+        <path d="M150 250 L200 200 L250 250"/>
+        <path d="M200 200 L250 150 L300 200"/>
+        <path d="M250 150 L300 100 L350 150"/>
+        <path d="M300 100 L350 50 L400 100"/>
+        <path d="M100 400 L150 350 L200 400"/>
+        <path d="M200 400 L250 350 L300 400"/>
+        <path d="M300 400 L350 350 L400 400"/>
+        <path d="M150 350 L200 300 L250 350"/>
+        <path d="M250 350 L300 300 L350 350"/>
+        <path d="M200 300 L250 250 L300 300"/>
+        <path d="M250 250 L300 200 L350 250"/>
+        <path d="M300 200 L350 150 L400 200"/>
+      </g>
+    </svg>
+  </div>
+  <div class="container">
+    <h2 class="section__title reveal-up">{{ t.home.mastery_title }}</h2>
+    <p class="section__subtitle reveal-up">{{ t.home.mastery_subtitle }}</p>
+    <div class="mastery__tower">
+      {% for level in t.home.levels %}
+      <div class="mastery__level">
+        <span class="mastery__code">{{ level.code }}</span>
+        <div class="mastery__info">
+          <h4 class="mastery__name">{{ level.name }}</h4>
+          <p class="mastery__desc">{{ level.desc }}</p>
+        </div>
+        <div class="mastery__bar" style="--level: {{ forloop.counter }}"></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- WAVE: Mastery → Traction -->
+<div class="wave-divider wave-divider--mastery-traction" aria-hidden="true">
+  <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,0 L0,80 Q240,40 480,80 Q720,120 960,80 Q1200,40 1440,80 L1440,0Z" fill="#F3E8FF"/><path d="M0,80 Q240,40 480,80 Q720,120 960,80 Q1200,40 1440,80 L1440,120 L0,120Z" fill="#FFF0D9"/></svg>
+</div>
+
+<!-- TRACTION -->
+<section class="section section-traction">
+  <div class="container">
+    <h2 class="section__title reveal-up">{{ t.home.traction_title }}</h2>
+    <div class="stats__grid">
+      <div class="stat-card">
+        <span class="stat-card__num" data-count="850">0</span><span class="stat-card__plus">+</span>
+        <p class="stat-card__label">{{ t.home.stat1_label }}</p>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__num" data-count="100">0</span><span class="stat-card__plus">+</span>
+        <p class="stat-card__label">{{ t.home.stat2_label }}</p>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__num" data-count="7">0</span>
+        <p class="stat-card__label">{{ t.home.stat3_label }}</p>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__num" data-count="2026">0</span>
+        <p class="stat-card__label">{{ t.home.stat4_label }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE: Traction → Olympiad -->
+<div class="wave-divider wave-divider--traction-olympiad" aria-hidden="true">
+  <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,0 L0,70 C360,100 720,30 1080,70 C1260,90 1360,60 1440,70 L1440,0Z" fill="#FFF0D9"/><path d="M0,70 C360,100 720,30 1080,70 C1260,90 1360,60 1440,70 L1440,100 L0,100Z" fill="#D5FAF4"/></svg>
+</div>
+
+<!-- OLYMPIAD TEASER -->
+<section class="section section-olympiad-teaser">
+  <div class="container">
+    <div class="olympiad-teaser__inner reveal-up">
+      <div class="olympiad-teaser__content">
+        <h2 class="olympiad-teaser__title">{{ t.home.olympiad_title }}</h2>
+        <p class="olympiad-teaser__sub">{{ t.home.olympiad_sub }}</p>
+        <ul class="olympiad-teaser__list">
+          <li>{{ t.home.olympiad_b1 }}</li>
+          <li>{{ t.home.olympiad_b2 }}</li>
+          <li>{{ t.home.olympiad_b3 }}</li>
+        </ul>
+        <a href="/{{ current_lang }}/olympiad/" class="btn btn--primary btn--lg magnetic">{{ t.home.olympiad_cta }}</a>
+      </div>
+      <div class="olympiad-teaser__visual">
+        <img src="{% static 'images/olympiad.png' %}" alt="Olympiad competition" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE: Olympiad → Parents -->
+<div class="wave-divider wave-divider--olympiad-parents" aria-hidden="true">
+  <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,0 L0,45 Q360,90 720,45 Q1080,0 1440,45 L1440,0Z" fill="#D5FAF4"/><path d="M0,45 Q360,90 720,45 Q1080,0 1440,45 L1440,90 L0,90Z" fill="#FFE5E5"/></svg>
+</div>
+
+<!-- PARENTS -->
+<section class="section section-parents">
+  <div class="container">
+    <div class="parents__inner">
+      <div class="parents__content reveal-up">
+        <h2 class="parents__title">{{ t.home.parents_title }}</h2>
+        <ul class="parents__list">
+          <li>{{ t.home.parent_b1 }}</li>
+          <li>{{ t.home.parent_b2 }}</li>
+          <li>{{ t.home.parent_b3 }}</li>
+          <li>{{ t.home.parent_b4 }}</li>
+          <li>{{ t.home.parent_b5 }}</li>
+        </ul>
+      </div>
+      <div class="parents__testimonial reveal-up" data-delay="0.2">
+        <div class="testimonial-card testimonial-card--mascot">
+          <div class="testimonial-card__bird">
+            <img src="{% static 'images/parents-mascot.png' %}" alt="Humo mascot" width="120" height="120" loading="lazy">
+          </div>
+          <p class="testimonial-card__message">{{ t.home.parents_mascot|default:"Safe, fun, and built for families." }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE: Parents → Final CTA -->
+<div class="wave-divider wave-divider--parents-cta" aria-hidden="true">
+  <svg viewBox="0 0 1440 140" preserveAspectRatio="none"><path d="M0,0 L0,100 C200,140 400,60 720,100 C1040,140 1240,60 1440,100 L1440,0Z" fill="#FFE5E5"/><path d="M0,100 C200,140 400,60 720,100 C1040,140 1240,60 1440,100 L1440,140 L0,140Z" fill="#2B7A00"/></svg>
+</div>
+
+<!-- FINAL CTA -->
+<section class="section section-final-cta">
+  <!-- Geometric Pattern: 8-fold star reprise (Layer 3a) -->
+  <div class="geo-pattern" aria-hidden="true">
+    <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#FFFEF7" stroke-width="0.5" opacity="0.08">
+        <path d="M200 40 L240 120 L320 120 L260 170 L280 250 L200 210 L120 250 L140 170 L80 120 L160 120 Z"/>
+        <path d="M200 80 L225 140 L290 140 L240 175 L255 235 L200 205 L145 235 L160 175 L110 140 L175 140 Z"/>
+        <circle cx="200" cy="200" r="120"/>
+        <circle cx="200" cy="200" r="80"/>
+        <line x1="200" y1="40" x2="200" y2="360"/>
+        <line x1="40" y1="200" x2="360" y2="200"/>
+        <line x1="87" y1="87" x2="313" y2="313"/>
+        <line x1="313" y1="87" x2="87" y2="313"/>
+      </g>
+    </svg>
+  </div>
+  <div class="container">
+    <h2 class="final-cta__title reveal-up">{{ t.home.final_headline }}</h2>
+    <p class="final-cta__sub reveal-up" data-delay="0.1">{{ t.home.final_sub }}</p>
+    <div class="final-cta__actions reveal-up" data-delay="0.2">
+      <a href="#" class="btn btn--dark btn--xl magnetic">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.61 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/></svg>
+        {{ t.nav.download }}
+      </a>
+      <div class="ios-notify">
+        <label for="ios-email" class="sr-only">{{ t.home.final_ios }}</label>
+        <input type="email" id="ios-email" placeholder="{{ t.home.final_ios }}" class="input input--dark" autocomplete="email">
+        <button class="btn btn--outline btn--dark-outline" aria-label="Submit email for iOS notification">&rarr;</button>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

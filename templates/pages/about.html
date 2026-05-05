@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ t.about.hero_title }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1 class="page-hero__title reveal-up">{{ t.about.hero_title }}</h1>
+    <p class="page-hero__sub reveal-up" data-delay="0.1">{{ t.about.hero_sub }}</p>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="container" style="max-width:800px">
+    <div class="reveal-up">
+      <h2>{{ t.about.mission_title }}</h2>
+      <p>{{ t.about.mission }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="page-section page-section--alt">
+  <div class="container" style="max-width:800px">
+    <h2 class="reveal-up" style="text-align:center;margin-bottom:2rem">{{ t.about.vision_title }}</h2>
+    <ul class="vision-list reveal-up" data-delay="0.1">
+      {% for point in t.about.vision_points %}
+      <li>{{ point }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="container" style="max-width:800px">
+    <div class="reveal-up">
+      <h2>{{ t.about.approach_title }}</h2>
+      <p>{{ t.about.approach }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="page-section page-section--alt">
+  <div class="container">
+    <h2 class="reveal-up" style="text-align:center;margin-bottom:2rem">{{ t.about.team_title }}</h2>
+    <div class="team-grid">
+      {% for founder in t.about.founders %}
+      <div class="team-card reveal-up" data-delay="{{ forloop.counter0 }}">
+        <div class="team-card__img">
+          <img src="{% static 'images/default.jpg' %}" alt="{{ founder.name }}" loading="lazy">
+        </div>
+        <div class="team-card__info">
+          <h3 class="team-card__name">{{ founder.name }}</h3>
+          <p class="team-card__role">{{ founder.role }}</p>
+          <p class="team-card__bio">{{ founder.bio }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="page-section page-section--dark">
+  <div class="container" style="max-width:800px">
+    <div class="reveal-up">
+      <h2 style="color:var(--yellow)">{{ t.about.hiring_title }}</h2>
+      <p>{{ t.about.hiring }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="page-section page-section--yellow cta-block">
+  <div class="container">
+    <h2 class="cta-block__title reveal-up">{{ t.home.final_headline }}</h2>
+    <div class="cta-block__actions reveal-up" data-delay="0.1">
+      <a href="#" class="btn btn--dark btn--xl magnetic">{{ t.nav.download }}</a>
+      <a href="/{{ current_lang }}/contact/" class="btn btn--outline btn--lg magnetic">{{ t.nav.contact }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

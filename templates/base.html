@@ -1,0 +1,53 @@
+{% load static i18n %}<!DOCTYPE html>
+<html lang="{{ current_lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Humopedia{% endblock %} — STEM Mastery</title>
+  <meta name="description" content="Humopedia is the addiction layer for STEM mastery. Duolingo's engagement + Khan Academy's depth, built for Uzbekistan.">
+  <!-- Theme color for mobile browser chrome -->
+  <meta name="theme-color" content="#FED00D">
+  <meta name="color-scheme" content="light">
+  <!-- Open Graph for social sharing (important for judges sharing links) -->
+  <meta property="og:title" content="Humopedia — STEM Mastery for Uzbekistan">
+  <meta property="og:description" content="The addiction layer for STEM mastery. Gamified learning built for 14-22 year olds in Uzbekistan.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="{% static 'images/default.jpg' %}">
+  <!-- Font loading: preconnect + font-display: swap for fast LCP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <!-- Skip to content -->
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <img src="{% static 'images/logo.png' %}" alt="" class="preloader__logo" width="140" height="140">
+      <div class="preloader__text" role="presentation">
+        <span>H</span><span>U</span><span>M</span><span>O</span><span>P</span><span>E</span><span>D</span><span>I</span><span>A</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor (JS adds .has-custom-cursor to body when active) -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" id="cursor-follower" aria-hidden="true"></div>
+
+  {% include "partials/header.html" %}
+
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/footer.html" %}
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="{% static 'js/lenis.min.js' %}"></script>
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

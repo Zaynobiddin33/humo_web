@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ t.mission.hero_title }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1 class="page-hero__title reveal-up">{{ t.mission.hero_title }}</h1>
+    <p class="page-hero__sub reveal-up" data-delay="0.1">{{ t.mission.hero_line }}</p>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="container" style="max-width:800px">
+    <div class="reveal-up">
+      <h2>{{ t.mission.crisis_title }}</h2>
+      <p>{{ t.mission.crisis }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="page-section page-section--alt">
+  <div class="container" style="max-width:800px">
+    <div class="reveal-up">
+      <h2>{{ t.mission.diagnosis_title }}</h2>
+      <p>{{ t.mission.diagnosis }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="container" style="max-width:800px">
+    <div class="reveal-up">
+      <h2>{{ t.mission.answer_title }}</h2>
+      <p>{{ t.mission.answer }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="page-section page-section--dark">
+  <div class="container" style="max-width:800px">
+    <div class="reveal-up">
+      <h2 style="color:var(--yellow)">{{ t.mission.pledge_title }}</h2>
+      <ul class="pledge-list">
+        <li>{{ t.mission.pledge1 }}</li>
+        <li>{{ t.mission.pledge2 }}</li>
+        <li>{{ t.mission.pledge3 }}</li>
+        <li>{{ t.mission.pledge4 }}</li>
+        <li>{{ t.mission.pledge5 }}</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="page-section page-section--yellow cta-block">
+  <div class="container">
+    <h2 class="cta-block__title reveal-up">{{ t.home.final_headline }}</h2>
+    <div class="cta-block__actions reveal-up" data-delay="0.1">
+      <a href="#" class="btn btn--dark btn--xl magnetic">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.61 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/></svg>
+        {{ t.nav.download }}
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% load static i18n humo_tags %}
+<header class="header" id="header">
+  <div class="header__inner">
+    <a href="/{{ current_lang }}/" class="header__logo">
+      <img src="{% static 'images/logo.png' %}" alt="Humopedia" class="logo-img" width="32" height="32">
+      <span class="logo-text">Humopedia</span>
+    </a>
+    <nav class="header__nav" id="nav" aria-label="Main navigation">
+      <a href="/{{ current_lang }}/mission/" class="nav-link">{{ t.nav.mission }}</a>
+      <a href="/{{ current_lang }}/about/" class="nav-link">{{ t.nav.about }}</a>
+      <a href="/{{ current_lang }}/olympiad/" class="nav-link">{{ t.nav.olympiad }}</a>
+      <a href="/{{ current_lang }}/contact/" class="nav-link">{{ t.nav.contact }}</a>
+      <!-- Mobile-only: download CTA + lang switcher inside nav overlay -->
+      <div class="nav__mobile-extras">
+        <a href="#" class="btn btn--dark btn--lg nav__mobile-cta magnetic">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.61 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/></svg>
+          {{ t.nav.download }}
+        </a>
+        <div class="lang-switcher lang-switcher--nav" role="navigation" aria-label="Language">
+          {% for code, label in languages %}
+          <a href="{% switch_lang_url code %}"
+             class="lang-btn{% if code == current_lang %} active{% endif %}"
+             {% if code == current_lang %}aria-current="true"{% endif %}
+             lang="{{ code }}">{{ label }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </nav>
+    <div class="header__actions">
+      <div class="lang-switcher" role="navigation" aria-label="Language">
+        {% for code, label in languages %}
+        <a href="{% switch_lang_url code %}"
+           class="lang-btn{% if code == current_lang %} active{% endif %}"
+           {% if code == current_lang %}aria-current="true"{% endif %}
+           lang="{{ code }}">{{ label }}</a>
+        {% endfor %}
+      </div>
+      <a href="#" class="btn btn--primary btn--sm header__cta magnetic">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.61 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/></svg>
+        {{ t.nav.download }}
+      </a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
